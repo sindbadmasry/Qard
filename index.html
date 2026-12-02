@@ -108,8 +108,48 @@ th{color:var(--mut);font-weight:600;font-size:12px}
 .sw input[type=checkbox]{width:22px;height:22px;accent-color:var(--pri)}
 .prev{background:var(--priS);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:13.5px}
 .prev b{color:var(--pri)}[data-theme=dark] .prev b{color:var(--pri2)}
-#lock{position:fixed;inset:0;background:var(--hd);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:14px;padding:20px}
-#lock input{max-width:220px;text-align:center;font-size:24px;letter-spacing:8px}
+#lock{position:fixed;inset:0;background:var(--hd);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:10px;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none}
+#lock.on{display:flex}
+#lock .lg svg,#lock .lg img{width:72px;height:72px;border-radius:20px;object-fit:contain}
+#lock .ln{font-size:20px;font-weight:800;margin-top:4px;text-align:center}
+#lock .lt{font-size:14.5px;opacity:.9;min-height:22px;text-align:center}
+#lock .lt.err{color:#fecaca;font-weight:700;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.dots{display:flex;gap:14px;margin:10px 0 18px;direction:ltr}
+.dots i{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.75);transition:.15s}
+.dots i.f{background:#f6c867;border-color:#f6c867;transform:scale(1.1)}
+.pad{display:grid;grid-template-columns:repeat(3,74px);gap:14px 22px;direction:ltr}
+.pad button{width:74px;height:74px;border-radius:50%;border:0;background:rgba(255,255,255,.13);color:#fff;font:inherit;font-size:28px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s}
+.pad button:active{background:rgba(255,255,255,.3)}
+.pad button.x{background:transparent;font-size:15px;font-weight:500}
+.pad button:disabled{opacity:.35}
+.lockLink{background:none;border:0;color:#fff;opacity:.75;font:inherit;font-size:13px;margin-top:14px;cursor:pointer;text-decoration:underline}
+.greet{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 4px 12px}
+.greet b{font-size:19px;font-weight:800;display:block}
+.greet span{color:var(--mut);font-size:13px}
+.hero{flex-wrap:wrap}
+.hstats{display:flex;gap:8px;width:100%;position:relative;z-index:1}
+.hstats div{flex:1;min-width:0;background:rgba(255,255,255,.13);border-radius:12px;padding:6px 10px;font-size:11.5px;line-height:1.3}
+.hstats div b{font-size:14px;display:block;margin:0}
+.agRow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.agRow:last-child{border-bottom:0}
+.agRow .m{flex:1;min-width:0;cursor:pointer}
+.agRow .t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agRow .s{font-size:12.5px;color:var(--mut)}
+.agRow .v{font-weight:800;white-space:nowrap;text-align:left}
+.health{display:flex;height:12px;border-radius:8px;overflow:hidden;background:var(--gryS);margin:8px 0}
+.health i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mut)}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:5px;background:var(--c)}
+.spark{display:flex;align-items:flex-end;gap:6px;height:92px}
+.spark div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;font-size:10.5px;color:var(--mut);min-width:0}
+.spark i{width:100%;max-width:34px;background:var(--priS);border-radius:6px 6px 2px 2px;min-height:3px}
+.spark div.td i{background:var(--pri2)}.spark div.td{color:var(--tx);font-weight:700}
+.spark em{font-style:normal;font-size:9.5px;color:var(--tx);white-space:nowrap}
+.steps{text-align:right;margin:14px auto 0;max-width:340px}
+.steps div{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--bd)}
+.steps div:last-child{border-bottom:0}
+.steps b{width:28px;height:28px;border-radius:50%;background:var(--priS);color:var(--pri);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .lateTag{color:var(--red);font-weight:600}
 .help{font-size:12px;color:var(--mut);margin-top:4px}
 .hero{background:var(--hd);color:#fff;border-radius:20px;padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:14px;box-shadow:0 8px 24px rgba(15,118,110,.25);position:relative;overflow:hidden}
@@ -164,11 +204,13 @@ th{color:var(--mut);font-weight:600;font-size:12px}
   <button data-t="reports" onclick="tab('reports')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span>التقارير</button>
 </nav>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="mb"></div></div>
-<div class="modal" id="dlg" style="z-index:80;align-items:center"><div class="sheet" style="border-radius:18px;max-width:420px;margin:16px" id="dlgb"></div></div>
+<div class="modal" id="dlg" style="z-index:120;align-items:center"><div class="sheet" style="border-radius:18px;max-width:420px;margin:16px" id="dlgb"></div></div>
 <div id="toast"></div>
 <div id="printArea"></div>
 <input type="file" id="logoIn" accept="image/*" style="display:none" onchange="setLogo(this)">
-<div id="lock"><div style="font-size:44px">🔒</div><div style="font-size:18px;font-weight:700">أدخل رمز الدخول</div><input id="pinIn" type="password" inputmode="numeric" maxlength="8" onkeyup="if(event.key==='Enter')unlock()"><button class="btn g" onclick="unlock()">فتح</button></div>
+<div id="lock" class="on"><div class="lg" id="lkLogo"></div><div class="ln" id="lkName">الأقساط والقروض</div><div class="lt" id="lkMsg">أدخل الرمز السري</div><div class="dots" id="lkDots"></div>
+<div class="pad" id="lkPad"><button onclick="pinKey(1)">1</button><button onclick="pinKey(2)">2</button><button onclick="pinKey(3)">3</button><button onclick="pinKey(4)">4</button><button onclick="pinKey(5)">5</button><button onclick="pinKey(6)">6</button><button onclick="pinKey(7)">7</button><button onclick="pinKey(8)">8</button><button onclick="pinKey(9)">9</button><button class="x" id="lkOk" onclick="pinKey('ok')">تم</button><button onclick="pinKey(0)">0</button><button class="x" onclick="pinKey('del')" aria-label="مسح">⌫</button></div>
+<button class="lockLink" id="lkForgot" onclick="forgotPin()">نسيت الرمز؟</button></div>
 <input type="file" id="fileIn" accept=".json,application/json" style="display:none" onchange="importFile(this)">
 
 <script>
@@ -185,10 +227,10 @@ const DEF_TERMS=`يلتزم الطرف الثاني بسداد الأقساط ف
 لا تبرأ ذمة الطرف الثاني من أي قسط إلا بإيصال استلام صادر من الطرف الأول.
 يحق للطرف الثاني السداد المبكر لكامل المتبقي أو جزء منه مع خصم يتفق عليه الطرفان.
 حُرر هذا العقد من نسختين بيد كل طرف نسخة للعمل بموجبها عند اللزوم.`;
-const defaults=()=>({settings:{biz:'',phone:'',addr:'',logo:'',cur:'ج.م',curWord:'جنيه مصري',subWord:'قرش',cc:'20',notify:true,pin:'',lastBackup:'',lastNotify:'',theme:'light',remindDays:3,terms:DEF_TERMS,tpl:{...DEF_TPL}},seq:{loan:1000,rcpt:0},clients:[],loans:[],pays:[]});
+const defaults=()=>({settings:{biz:'',phone:'',addr:'',logo:'',cur:'ج.م',curWord:'جنيه مصري',subWord:'قرش',cc:'20',notify:true,pin:'',pinHash:'',pinLen:0,autoLock:1,lastBackup:'',lastNotify:'',theme:'light',remindDays:3,terms:DEF_TERMS,tpl:{...DEF_TPL}},seq:{loan:1000,rcpt:0},clients:[],loans:[],pays:[]});
 let db=defaults(),memOnly=false,ver=0;
 function load(){try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);applyData(d)}}catch(e){memOnly=true}}
-function applyData(d){const b=defaults();db={...b,...d,settings:{...b.settings,...(d.settings||{}),tpl:{...DEF_TPL,...((d.settings||{}).tpl||{})}}};['clients','loans','pays'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});db.seq={...b.seq,...(d.seq||{})};ensureNumbers();ver++}
+function applyData(d){const b=defaults();db={...b,...d,settings:{...b.settings,...(d.settings||{}),tpl:{...DEF_TPL,...((d.settings||{}).tpl||{})}}};['clients','loans','pays'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});db.seq={...b.seq,...(d.seq||{})};const S=db.settings;if(S.pin&&!S.pinHash){S.pinHash=hashPin(S.pin);S.pinLen=S.pin.length}S.pin='';ensureNumbers();ver++}
 function ensureNumbers(){const by=(a,b)=>((a.date||a.created||'')+(a.created||'')).localeCompare((b.date||b.created||'')+(b.created||''));
  db.loans.filter(l=>!l.no).sort(by).forEach(l=>l.no=++db.seq.loan);db.pays.filter(p=>!p.no).sort(by).forEach(p=>p.no=++db.seq.rcpt)}
 function save(){ensureNumbers();ver++;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('⚠️ تعذّر الحفظ على الجهاز — خذ نسخة احتياطية الآن')}}
@@ -263,7 +305,7 @@ function render(){const fn=V[cur.v]||V.home;let h;try{h=fn(cur.id)}catch(e){cons
 function openModal(h){$('#mb').innerHTML=h;$('#modal').classList.add('open');modalOpen=true;$('#mb').scrollTop=0}
 function closeModal(){$('#modal').classList.remove('open');modalOpen=false}
 history.pushState({a:1},'');
-addEventListener('popstate',()=>{if(_dlgRes){dlgDone(0);history.pushState({a:1},'');return}if(modalOpen){closeModal();history.pushState({a:1},'');return}if(stack.length){cur=stack.pop();render();history.pushState({a:1},'');return}if(cur.v!=='home'){tab('home');history.pushState({a:1},'');return}history.back()});
+addEventListener('popstate',()=>{if(_dlgRes){dlgDone(0);history.pushState({a:1},'');return}if(isLocked()){history.pushState({a:1},'');return}if(modalOpen){closeModal();history.pushState({a:1},'');return}if(stack.length){cur=stack.pop();render();history.pushState({a:1},'');return}if(cur.v!=='home'){tab('home');history.pushState({a:1},'');return}history.back()});
 
 /* ============ مكونات ============ */
 function lateTxt(i){if(i.st==='late'){const d=diffDays(today(),i.due);return ` • <span class="lateTag">متأخر ${fmtN(d)} يوم</span>`}if(i.st==='today')return ' • <b style="color:var(--amb)">اليوم</b>';return ''}
@@ -276,29 +318,42 @@ function chips(key,opts,cb){return `<div class="chips">${opts.map(([v,t])=>`<but
 
 /* ============ الشاشات ============ */
 const V={};
-V.home=()=>{const A=all(),T=today();const I=allInsts().filter(i=>i.left>0);
+V.home=()=>{const A=all(),T=today(),S=db.settings;const I=allInsts().filter(i=>i.left>0);
   const tot={fin:sum(A.map(x=>x.total)),paid:sum(A.map(x=>x.paid)),rem:sum(A.map(x=>x.remaining)),late:sum(A.map(x=>x.lateAmt))};
-  const lateI=I.filter(i=>i.st==='late').sort((a,b)=>a.due<b.due?-1:1),todayI=I.filter(i=>i.st==='today'),soonEnd=addDays(T,7),soon=I.filter(i=>i.due>T&&i.due<=soonEnd).sort((a,b)=>a.due<b.due?-1:1);
+  const lateI=I.filter(i=>i.st==='late').sort((a,b)=>a.due<b.due?-1:1),todayI=I.filter(i=>i.st==='today'),soon=I.filter(i=>i.due>T&&i.due<=addDays(T,7)).sort((a,b)=>a.due<b.due?-1:1);
   const mStart=T.slice(0,8)+'01',mEnd=isoOf(new Date(pd(T).getFullYear(),pd(T).getMonth()+1,0));const CP=db.pays.filter(p=>!isDisc(p));const colT=sum(CP.filter(p=>p.date===T).map(p=>p.amount)),colM=sum(CP.filter(p=>p.date>=mStart&&p.date<=T).map(p=>p.amount));
   const dueM=allInsts().filter(i=>i.due>=mStart&&i.due<=mEnd),dueMA=sum(dueM.map(i=>i.amount)),dueMP=sum(dueM.map(i=>i.paid)),mPct=dueMA?Math.min(100,Math.round(dueMP/dueMA*100)):0;
+  const hr=new Date().getHours();
+  const greet=`<div class="greet"><div><b>${hr<12?'صباح الخير':'مساء الخير'} 👋</b><span>${new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span></div><button class="btn g sm noprint" onclick="lockShow('unlock')">🔒 قفل</button></div>`;
   let warn='';
   if(memOnly)warn+=`<div class="alert red">⚠️ المتصفح يمنع الحفظ الدائم. البيانات ستضيع عند الإغلاق — صدّر نسخة احتياطية.</div>`;
-  if(db.clients.length&&(!db.settings.lastBackup||diffDays(T,db.settings.lastBackup)>=7))warn+=`<div class="alert"><span>💾 ${db.settings.lastBackup?'آخر نسخة احتياطية منذ '+fmtN(diffDays(T,db.settings.lastBackup))+' يوم':'لم تأخذ نسخة احتياطية بعد'}</span><button class="btn sm" onclick="exportBackup()">نسخ الآن</button></div>`;
-  if(!db.clients.length)return warn+`<div class="card" style="text-align:center;padding:26px 16px"><div style="font-size:46px">📒</div><h3 style="margin:8px 0">أهلاً بك في دفتر الأقساط والقروض</h3><p class="muted">ابدأ بإضافة أول عميل ثم أنشئ له عقد بيع بالتقسيط أو قرضاً، وسيتولى التطبيق جدولة الأقساط والتنبيهات والإيصالات والعقود والتقارير.</p><p class="muted">💡 من الإعدادات أضف اسم نشاطك وشعارك ليظهرا في العقود والإيصالات المطبوعة.</p><div class="btns" style="justify-content:center;margin-top:12px"><button class="btn" onclick="clientForm()">➕ إضافة عميل</button><button class="btn g" onclick="seed()">تجربة ببيانات وهمية</button></div><p class="muted" style="margin-top:14px">عندك نسخة احتياطية؟ <a href="#" onclick="$('#fileIn').click();return false">استرجعها من هنا</a></p></div>`;
-  const R=2*Math.PI*34;return warn+`<div class="hero"><div class="hx"><small>تحصيل ${pd(T).toLocaleDateString('ar-EG',{month:'long',year:'numeric'})}</small><b>${fmtM(colM)}</b><div class="hl">المحصّل من أقساط الشهر ${fmtM(dueMP)} من ${fmtM(dueMA)}<br>المتبقي بالسوق ${fmtM(tot.rem)}</div></div><div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#f6c867" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(R*mPct/100).toFixed(1)} ${R.toFixed(1)}"/></svg><em>${fmtN(mPct)}٪</em></div></div>
-  <div class="qa noprint"><button onclick="loanForm()"><i>📝</i>عقد جديد</button><button onclick="quickPay()"><i>💵</i>تحصيل</button><button onclick="clientForm()"><i>👤</i>عميل جديد</button><button onclick="go('alerts')"><i>🔔</i>التنبيهات</button></div>
+  if(db.clients.length&&(!S.lastBackup||diffDays(T,S.lastBackup)>=7))warn+=`<div class="alert"><span>💾 ${S.lastBackup?'آخر نسخة احتياطية منذ '+fmtN(diffDays(T,S.lastBackup))+' يوم':'لم تأخذ نسخة احتياطية بعد'}</span><button class="btn sm" onclick="exportBackup()">نسخ الآن</button></div>`;
+  if(!db.clients.length)return greet+warn+`<div class="card" style="text-align:center;padding:24px 16px"><div style="font-size:46px">📒</div><h3 style="margin:8px 0">أهلاً بك في الأقساط والقروض</h3><p class="muted" style="margin:0">ابدأ في ثلاث خطوات بسيطة:</p>
+   <div class="steps"><div><b>١</b><span style="flex:1">أضف اسم نشاطك وشعارك</span><button class="btn g sm" onclick="go('settings')">الإعدادات</button></div><div><b>٢</b><span style="flex:1">أضف أول عميل</span><button class="btn g sm" onclick="clientForm()">إضافة</button></div><div><b>٣</b><span style="flex:1">أنشئ له عقد تقسيط أو قرض</span><button class="btn g sm" onclick="loanForm()">عقد جديد</button></div></div>
+   <p class="muted" style="margin-top:14px">عندك نسخة احتياطية؟ <a href="#" onclick="$('#fileIn').click();return false">استرجعها من هنا</a></p></div>`;
+  const ag={};[...lateI,...todayI].forEach(i=>{const cid=i.x.l.clientId;const g=ag[cid]||(ag[cid]={c:i.x.c,cid,amt:0,n:0,late:0,oldest:i.due,loans:[],first:i});g.amt=r2(g.amt+i.left);g.n++;if(i.st==='late')g.late++;if(i.due<g.oldest)g.oldest=i.due;if(!g.loans.includes(i.loanId))g.loans.push(i.loanId)});
+  const agL=Object.values(ag).sort((a,b)=>b.amt-a.amt);
+  const agRow=g=>{const d=diffDays(T,g.oldest);return `<div class="agRow"><div class="av" onclick="go('client','${g.cid}')">${ini(g.c.name)}</div><div class="m" onclick="go('client','${g.cid}')"><div class="t">${esc(g.c.name)}</div><div class="s">${fmtN(g.n)} قسط • ${g.late?`<span class="lateTag">متأخر منذ ${fmtN(d)} يوم</span>`:'<b style="color:var(--amb)">مستحق اليوم</b>'}${g.loans.length>1?' • '+fmtN(g.loans.length)+' عقود':''}</div></div><div class="v" style="color:${g.late?'var(--red)':'var(--amb)'}">${fmtM(g.amt)}</div><div class="acts noprint"><button class="mini" title="تحصيل" onclick="${g.loans.length===1?`payModal('${g.loans[0]}')`:`go('client','${g.cid}')`}">💵</button>${g.c.phone?`<button class="mini wa" title="واتساب" onclick="${g.late?`msgOverdue('${g.cid}')`:`msgRemind('${g.first.loanId}',${g.first.n})`}">💬</button>`:''}</div></div>`};
+  const days=[6,5,4,3,2,1,0].map(k=>{const d=addDays(T,-k);return{d,k,v:sum(CP.filter(p=>p.date===d).map(p=>p.amount)),lbl:k?pd(d).toLocaleDateString('ar-EG',{weekday:'short'}):'اليوم'}}),dmx=Math.max(1,...days.map(x=>x.v)),wk=sum(days.map(x=>x.v));
+  const base=tot.fin||1,pPaid=tot.paid/base*100,pLate=tot.late/base*100,pCur=Math.max(0,100-pPaid-pLate);
+  const recent=db.pays.slice().sort((a,b)=>(b.created||b.date).localeCompare(a.created||a.date)).slice(0,5);
+  const lateClients=new Set(lateI.map(i=>i.x.l.clientId)).size;
+  const R=2*Math.PI*34;
+  return greet+warn+`<div class="hero"><div class="hx"><small>تحصيل ${pd(T).toLocaleDateString('ar-EG',{month:'long',year:'numeric'})}</small><b>${fmtM(colM)}</b><div class="hl">المسدد من أقساط الشهر ${fmtM(dueMP)} من ${fmtM(dueMA)}</div></div>
+   <div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#f6c867" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(R*mPct/100).toFixed(1)} ${R.toFixed(1)}"/></svg><em>${fmtN(mPct)}٪</em></div>
+   <div class="hstats"><div>تحصيل اليوم<b>${fmtM(colT)}</b></div><div>مستحق اليوم<b>${fmtM(sum(todayI.map(i=>i.left)))}</b></div><div>متأخرات<b>${fmtM(tot.late)}</b></div></div></div>
+  <div class="qa noprint"><button onclick="loanForm()"><i>📝</i>عقد جديد</button><button onclick="quickPay()"><i>💵</i>تحصيل</button><button onclick="clientForm()"><i>👤</i>عميل جديد</button><button onclick="go('search')"><i>🔍</i>بحث</button></div>
   <div class="kpis">
-   <div class="kpi"><small>إجمالي المديونيات</small><b>${fmtM(tot.fin)}</b></div>
-   <div class="kpi grn"><small>المحصّل</small><b>${fmtM(tot.paid)}</b></div>
    <div class="kpi pri"><small>المتبقي بالسوق</small><b>${fmtM(tot.rem)}</b></div>
-   <div class="kpi red"><small>المتأخرات</small><b>${fmtM(tot.late)}</b></div>
-   <div class="kpi"><small>تحصيل اليوم</small><b>${fmtM(colT)}</b></div>
-   <div class="kpi"><small>تحصيل الشهر</small><b>${fmtM(colM)}</b></div>
-   <div class="kpi"><small>العملاء / القروض النشطة</small><b>${fmtN(db.clients.length)} / ${fmtN(A.filter(x=>!x.done).length)}</b></div>
-   <div class="kpi amb"><small>مستحق اليوم</small><b>${fmtM(sum(todayI.map(i=>i.left)))}</b></div></div>
-  <h2>📌 مستحق اليوم <small>${fmtN(todayI.length)}</small></h2><div class="card">${list(todayI,i=>instRow(i),'لا توجد أقساط مستحقة اليوم ✅')}</div>
-  <h2>⛔ المتأخرات <small>${fmtN(lateI.length)} قسط</small></h2><div class="card">${list(lateI.slice(0,8),i=>instRow(i),'لا توجد متأخرات 👏')}${lateI.length>8?`<button class="btn g full" style="margin-top:8px" onclick="F.if='late';tab('insts')">عرض الكل (${fmtN(lateI.length)})</button>`:''}</div>
-  <h2>🗓️ خلال ٧ أيام <small>${fmtM(sum(soon.map(i=>i.left)))}</small></h2><div class="card">${list(soon.slice(0,10),i=>instRow(i),'لا توجد أقساط خلال الأسبوع القادم')}</div>`};
+   <div class="kpi red"><small>المتأخرات (${fmtN(lateClients)} عميل)</small><b>${fmtM(tot.late)}</b></div>
+   <div class="kpi grn"><small>إجمالي المحصّل</small><b>${fmtM(tot.paid)}</b></div>
+   <div class="kpi amb"><small>العقود النشطة / العملاء</small><b>${fmtN(A.filter(x=>!x.done).length)} / ${fmtN(db.clients.length)}</b></div></div>
+  <h2>🎯 قائمة تحصيل اليوم <small>${fmtN(agL.length)} عميل • ${fmtM(sum(agL.map(g=>g.amt)))}</small></h2><div class="card">${agL.length?agL.slice(0,8).map(agRow).join(''):'<div class="empty">لا يوجد تحصيل مطلوب اليوم — كل العملاء منتظمون 👏</div>'}${agL.length>8?`<button class="btn g full" style="margin-top:8px" onclick="go('alerts')">عرض الكل (${fmtN(agL.length)})</button>`:''}</div>
+  <h2>📊 صحة المحفظة <small>نسبة التعثر ${fmtN(tot.rem?Math.round(tot.late/tot.rem*100):0)}٪</small></h2><div class="card"><div class="health"><i style="width:${pPaid.toFixed(1)}%;background:var(--grn)"></i><i style="width:${pCur.toFixed(1)}%;background:var(--pri2)"></i><i style="width:${pLate.toFixed(1)}%;background:var(--red)"></i></div>
+   <div class="legend"><span style="--c:var(--grn)">محصّل ${fmtN(Math.round(pPaid))}٪</span><span style="--c:var(--pri2)">منتظم ${fmtN(Math.round(pCur))}٪</span><span style="--c:var(--red)">متأخر ${fmtN(Math.round(pLate))}٪</span></div></div>
+  <h2>📈 التحصيل آخر ٧ أيام <small>${fmtM(wk)}</small></h2><div class="card"><div class="spark">${days.map(x=>`<div class="${x.k?'':'td'}"><em>${x.v?fmtN(x.v>=1000?Math.round(x.v/100)/10+'':x.v)+(x.v>=1000?'k':''):''}</em><i style="height:${Math.round(x.v/dmx*100)}%"></i>${x.lbl}</div>`).join('')}</div></div>
+  <h2>🗓️ قادم خلال ٧ أيام <small>${fmtM(sum(soon.map(i=>i.left)))}</small></h2><div class="card">${list(soon.slice(0,5),i=>instRow(i),'لا توجد أقساط خلال الأسبوع القادم')}${soon.length>5?`<button class="btn g full" style="margin-top:8px" onclick="F.if='week';tab('insts')">عرض الكل (${fmtN(soon.length)})</button>`:''}</div>
+  <h2>🧾 آخر العمليات</h2><div class="card">${list(recent,p=>payRow(p,true),'لم تُسجَّل مدفوعات بعد')}</div>`};
 
 V.clients=()=>`<div class="tools"><input placeholder="🔍 بحث بالاسم أو الهاتف أو الرقم القومي" value="${esc(F.cq)}" oninput="F.cq=this.value;$('#lst').innerHTML=clientsList()"><select onchange="F.cs=this.value;$('#lst').innerHTML=clientsList()">${[['name','الاسم'],['rem','الأعلى مديونية'],['late','الأعلى متأخرات'],['rate','الأقل التزاماً'],['new','الأحدث']].map(([v,t])=>`<option value="${v}" ${F.cs===v?'selected':''}>${t}</option>`).join('')}</select></div>
  ${chips('cf',[['all','الكل'],['late','عليهم متأخرات'],['ok','منتظمون'],['active','لديهم قروض نشطة'],['clear','مسددون / بدون قروض']])}
@@ -412,18 +467,17 @@ V.settings=()=>{const s=db.settings;const kb=(()=>{try{return Math.round((localS
  <div class="sw"><span>إشعارات الأقساط المستحقة والمتأخرة</span><input type="checkbox" ${s.notify?'checked':''} onchange="db.settings.notify=this.checked;save();if(this.checked)askNotify()"></div>
  <div class="sw"><span>إضافة المواعيد لتقويم الهاتف (تنبيه والتطبيق مغلق)</span><button class="btn sm" onclick="exportICS()">📆 تصدير</button></div>
  <div class="sw"><span>الوضع الليلي</span><input type="checkbox" ${s.theme==='dark'?'checked':''} onchange="db.settings.theme=this.checked?'dark':'light';save();applyTheme()"></div>
- <div class="sw"><span>رمز دخول للتطبيق ${s.pin?'(مفعّل)':''}</span><button class="btn sm ${s.pin?'g':''}" onclick="setPin()">${s.pin?'تغيير / إلغاء':'تفعيل'}</button></div></div>
+ <div class="sw"><span>🔐 الرمز السري للدخول</span><button class="btn sm g" onclick="lockShow('old')">تغيير الرمز</button></div>
+ <div class="sw"><span>القفل التلقائي عند الخروج من التطبيق</span><select style="width:auto" onchange="db.settings.autoLock=+this.value;save();toast('تم الحفظ ✅')">${[[0,'فوراً'],[1,'بعد دقيقة'],[5,'بعد ٥ دقائق'],[15,'بعد ١٥ دقيقة']].map(([v,t])=>`<option value="${v}" ${+s.autoLock===v?'selected':''}>${t}</option>`).join('')}</select></div></div>
  <div class="card"><b>💾 النسخ الاحتياطي</b><p class="muted" style="margin:6px 0">كل البيانات محفوظة على هذا الجهاز فقط (${fmtN(kb)} ك.ب). خذ نسخة دورياً واحفظها على Google Drive أو أرسلها لنفسك على واتساب.<br>آخر نسخة: <b>${s.lastBackup?fmtD(s.lastBackup):'لا يوجد'}</b></p>
  <div class="btns"><button class="btn" onclick="exportBackup()">⬆️ مشاركة / حفظ ملف</button><button class="btn o" onclick="$('#fileIn').click()">⬇️ استرجاع من ملف</button></div><div class="btns" style="margin-top:8px"><button class="btn g sm" onclick="copyBackup()">📋 نسخ كنص</button><button class="btn g sm" onclick="pasteBackup()">📥 استرجاع من نص</button></div></div>
- <div class="card"><b>البيانات</b><div class="btns" style="margin-top:8px"><button class="btn g sm" onclick="exportClientsCSV()">العملاء CSV</button><button class="btn g sm" onclick="exportLoansCSV()">القروض CSV</button><button class="btn g sm" onclick="exportInstsCSV(true)">كل الأقساط CSV</button>${!db.clients.length?`<button class="btn g sm" onclick="seed()">بيانات تجريبية</button>`:''}<button class="btn r sm" onclick="wipe()">حذف كل البيانات</button></div></div>
+ <div class="card"><b>البيانات</b><div class="btns" style="margin-top:8px"><button class="btn g sm" onclick="exportClientsCSV()">العملاء CSV</button><button class="btn g sm" onclick="exportLoansCSV()">القروض CSV</button><button class="btn g sm" onclick="exportInstsCSV(true)">كل الأقساط CSV</button><button class="btn r sm" onclick="wipe()">حذف كل البيانات</button></div></div>
  <p class="muted" style="text-align:center">دفتر الأقساط والقروض • الإصدار ٢٫٠ • يعمل بدون إنترنت</p>`};
 function saveSettings(){const s=db.settings;s.biz=$('#s_biz').value.trim();s.phone=toEn($('#s_phone').value).trim();s.addr=$('#s_addr').value.trim();s.curWord=$('#s_cw').value.trim();s.subWord=$('#s_sw').value.trim();s.cur=$('#s_cur').value.trim()||'ج.م';s.cc=toEn($('#s_cc').value).replace(/\D/g,'');s.remindDays=Math.min(30,Math.max(1,parseInt(toEn($('#s_rd').value))||3));save();render();toast('تم الحفظ ✅')}
 function saveTpl(){['remind','overdue','receipt'].forEach(k=>db.settings.tpl[k]=$('#t_'+k).value);save();toast('تم حفظ القوالب ✅')}
 function setLogo(inp){const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,256/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);db.settings.logo=c.toDataURL('image/png');save();render();toast('تم حفظ الشعار ✅')};img.onerror=()=>toast('تعذّر قراءة الصورة');img.src=r.result};r.readAsDataURL(f)}
 function applyTheme(){document.documentElement.dataset.theme=db.settings.theme==='dark'?'dark':'light';document.querySelector('meta[name=theme-color]').content=db.settings.theme==='dark'?'#0b1220':'#0f4c5c'}
-async function setPin(){const p=await ask(db.settings.pin?'أدخل رمزاً جديداً (اتركه فارغاً لإلغاء القفل):':'أدخل رمز دخول من 4 أرقام أو أكثر:',{input:'',type:'password'});if(p===null)return;const v=toEn(p).trim();if(v&&v.length<4)return toast('الرمز يجب أن يكون 4 أرقام على الأقل');if(v&&toEn(await ask('أعد إدخال الرمز للتأكيد:',{input:'',type:'password'})||'').trim()!==v)return toast('الرمزان غير متطابقين');db.settings.pin=v;save();render();toast(v?'تم تفعيل القفل 🔒':'تم إلغاء القفل')}
-function unlock(){if(toEn($('#pinIn').value)===db.settings.pin){$('#lock').style.display='none';$('#pinIn').value=''}else{toast('رمز غير صحيح');$('#pinIn').value=''}}
-async function wipe(){if(!await ask('سيتم حذف كل العملاء والعقود والمدفوعات نهائياً. هل أخذت نسخة احتياطية؟',{danger:1,ok:'متابعة'}))return;if((await ask('للتأكيد اكتب كلمة: حذف',{input:'',danger:1,ok:'حذف نهائي'})||'').trim()!=='حذف')return;const s=db.settings;db=defaults();db.settings={...db.settings,biz:s.biz,phone:s.phone,addr:s.addr,logo:s.logo,cur:s.cur,curWord:s.curWord,subWord:s.subWord,terms:s.terms,cc:s.cc,tpl:s.tpl,theme:s.theme};save();tab('home');toast('تم حذف البيانات')}
+async function wipe(){if(!await ask('سيتم حذف كل العملاء والعقود والمدفوعات نهائياً. هل أخذت نسخة احتياطية؟',{danger:1,ok:'متابعة'}))return;if((await ask('للتأكيد اكتب كلمة: حذف',{input:'',danger:1,ok:'حذف نهائي'})||'').trim()!=='حذف')return;const s=db.settings;db=defaults();db.settings={...db.settings,pinHash:s.pinHash,pinLen:s.pinLen,autoLock:s.autoLock,biz:s.biz,phone:s.phone,addr:s.addr,logo:s.logo,cur:s.cur,curWord:s.curWord,subWord:s.subWord,terms:s.terms,cc:s.cc,tpl:s.tpl,theme:s.theme};save();tab('home');toast('تم حذف البيانات')}
 
 /* ============ النماذج ============ */
 function clientForm(id){const c=id?C(id):{};openModal(`<h3>${id?'تعديل بيانات العميل':'عميل جديد'}</h3>
@@ -560,7 +614,7 @@ async function exportBackup(){const T=today();const name=`qest-backup-${T}.json`
 function importFile(inp){const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();r.onload=()=>restoreText(r.result);r.readAsText(f)}
 async function restoreText(txt){let d;try{d=JSON.parse(String(txt).trim());if(!Array.isArray(d.clients)||!Array.isArray(d.loans))throw 0}catch(e){return ask('الملف أو النص غير صالح أو تالف',{alert:1,ok:'حسناً'})}
  if(!await ask(`النسخة تحتوي على ${d.clients.length} عميل و${d.loans.length} قرض و${(d.pays||[]).length} دفعة.\nسيتم استبدال البيانات الحالية بالكامل. متابعة؟`,{ok:'استرجاع'}))return;
- const keepPin=db.settings.pin;delete d.app;delete d.v;delete d.exported;applyData(d);if(!d.settings||d.settings.pin===undefined)db.settings.pin=keepPin;save();closeModal();applyTheme();tab('home');toast('تم استرجاع البيانات ✅')}
+ const keep={pinHash:db.settings.pinHash,pinLen:db.settings.pinLen,autoLock:db.settings.autoLock};delete d.app;delete d.v;delete d.exported;applyData(d);Object.assign(db.settings,keep);save();closeModal();applyTheme();tab('home');toast('تم استرجاع البيانات ✅')}
 function backupJSON(){return JSON.stringify({app:'qest',v:1,exported:new Date().toISOString(),...db})}
 function copyBackup(){const t=backupJSON();const done=()=>{db.settings.lastBackup=today();save();render();toast('تم نسخ البيانات — الصقها في واتساب أو ملاحظات Google Keep ✅')};
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done,()=>{openModal(`<h3>انسخ النص التالي واحفظه</h3><textarea rows="10" readonly onclick="this.select()">${esc(t)}</textarea><button class="btn g full" style="margin-top:10px" onclick="closeModal()">تم</button>`);db.settings.lastBackup=today();save()})}
@@ -574,19 +628,43 @@ async function notifyDaily(force){const T=today();if(!db.settings.notify||(!forc
  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await reg.showNotification(db.settings.biz||'دفتر الأقساط والقروض',{body,dir:'rtl',lang:'ar',tag:'daily',icon:'icon-192.png',badge:'icon-192.png'});else new Notification(db.settings.biz||'دفتر الأقساط والقروض',{body,dir:'rtl'})}catch(e){}
  db.settings.lastNotify=T;save()}
 
-/* ============ بيانات تجريبية ============ */
-function seed(){const T=today();const mk=(name,phone,extra={})=>{const c={id:uid(),created:addDays(T,-200),name,phone,nid:'',job:'',addr:'',guar:'',guarPhone:'',notes:'',...extra};db.clients.push(c);return c};
- const a=mk('أحمد محمود السيد','01012345678',{addr:'شبرا - القاهرة',guar:'محمود السيد',guarPhone:'01122334455',job:'موظف'}),b=mk('منى عبد الرحمن','01234567890',{addr:'المعادي'}),c=mk('كريم حسن','01198765432',{job:'سائق'}),d=mk('سارة إبراهيم','01555555555');
- const ln=(cl,title,principal,down,rate,count,freq,startOff,paidN)=>{const l={id:uid(),created:T,clientId:cl.id,title,principal,down,rate,count,freq,start:addDays(T,startOff),date:addDays(T,startOff-30),notes:''};l.sched=genSched(l);db.loans.push(l);for(let k=0;k<paidN;k++){const s=l.sched[k];if(s)db.pays.push({id:uid(),loanId:l.id,amount:s.amount,date:s.due<=T?s.due:T,method:k%3?'محفظة إلكترونية':'نقدي',note:''})}return l};
- ln(a,'ثلاجة ١٦ قدم',24000,4000,30,12,'monthly',-150,5);ln(b,'قرض نقدي',10000,0,20,10,'monthly',-120,4);ln(c,'موتوسيكل',45000,10000,25,18,'monthly',-240,8);ln(d,'هاتف محمول',9000,1500,15,6,'monthly',-60,2);ln(a,'غسالة',12000,2000,20,24,'weekly',-35,4);ln(b,'شاشة',8000,8000*0.25,10,4,'monthly',-200,4);
- save();tab('home');toast('تمت إضافة بيانات تجريبية — يمكنك حذفها من الإعدادات')}
+/* ============ القفل بالرمز السري ============ */
+const LK={mode:'unlock',buf:'',first:'',tries:0,until:0,hiddenAt:0,change:false,timer:0};
+function hashPin(p){const t='qard|'+toEn(p)+'|pin';let a=0x811c9dc5,b=5381;for(let r=0;r<600;r++)for(let k=0;k<t.length;k++){const c=t.charCodeAt(k)+r;a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c}return (a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0')}
+const isLocked=()=>$('#lock').classList.contains('on');
+function lockShow(mode){const S=db.settings;if(!S.pinHash)mode='setup';LK.mode=mode||'unlock';LK.change=LK.mode==='old';LK.buf='';LK.first='';
+ $('#lkLogo').innerHTML=S.logo?`<img src="${esc(S.logo)}" alt="">`:document.querySelector('.brand svg').outerHTML;$('#lkName').textContent=S.biz||'الأقساط والقروض';
+ const f=$('#lkForgot');f.style.display=LK.mode==='setup'&&!LK.change?'none':'';f.textContent=LK.change?'إلغاء':'نسيت الرمز؟';
+ if(modalOpen)closeModal();$('#lock').classList.add('on');lockDraw()}
+function lockMsg(t,err){const m=$('#lkMsg');m.textContent=t;m.classList.toggle('err',!!err);if(err){m.style.animation='none';void m.offsetWidth;m.style.animation=''}}
+function lockDraw(msg,err){const S=db.settings,need=LK.mode==='unlock'||LK.mode==='old'?S.pinLen||4:LK.mode==='confirm'?LK.first.length:Math.max(4,LK.buf.length);
+ $('#lkDots').innerHTML=Array.from({length:need},(_,k)=>`<i class="${k<LK.buf.length?'f':''}"></i>`).join('');
+ $('#lkOk').style.visibility=LK.mode==='setup'?'visible':'hidden';$('#lkOk').disabled=LK.buf.length<4;
+ if(msg!==undefined)return lockMsg(msg,err);
+ lockMsg({unlock:'أدخل الرمز السري',old:'أدخل الرمز الحالي',setup:LK.change?'أدخل الرمز الجديد (٤ إلى ٦ أرقام) ثم اضغط تم':'أنشئ رمزاً سرياً من ٤ إلى ٦ أرقام لحماية بياناتك ثم اضغط تم',confirm:'أعد إدخال الرمز للتأكيد'}[LK.mode])}
+function pinKey(k){if(Date.now()<LK.until)return;if(k==='del')LK.buf=LK.buf.slice(0,-1);else if(k==='ok'){if(LK.mode==='setup')return pinSubmit()}else if(LK.buf.length<6)LK.buf+=k;
+ lockDraw();const S=db.settings;const n=LK.buf.length;
+ if(((LK.mode==='unlock'||LK.mode==='old')&&n===(S.pinLen||4))||(LK.mode==='confirm'&&n===LK.first.length)||(LK.mode==='setup'&&n===6))setTimeout(pinSubmit,120)}
+function pinSubmit(){const S=db.settings,v=LK.buf;LK.buf='';
+ if(LK.mode==='unlock'||LK.mode==='old'){if(hashPin(v)===S.pinHash){LK.tries=0;if(LK.mode==='old'){LK.mode='setup';return lockDraw()}return unlockOk()}return pinFail()}
+ if(LK.mode==='setup'){if(v.length<4)return lockDraw('الرمز يجب أن يكون ٤ أرقام على الأقل',1);LK.first=v;LK.mode='confirm';return lockDraw()}
+ if(LK.mode==='confirm'){if(v!==LK.first){LK.mode='setup';LK.first='';return lockDraw('الرمزان غير متطابقين — حاول مرة أخرى',1)}
+  S.pinHash=hashPin(v);S.pinLen=v.length;save();const ch=LK.change;unlockOk();toast(ch?'تم تغيير الرمز السري 🔐':'تم إنشاء الرمز السري 🔐 — سيُطلب عند كل فتح للتطبيق')}}
+function pinFail(){LK.tries++;if(LK.tries%5===0){LK.until=Date.now()+30000;clearInterval(LK.timer);const tick=()=>{const r=Math.ceil((LK.until-Date.now())/1000);if(r<=0){clearInterval(LK.timer);lockDraw();return}lockDraw('محاولات كثيرة خاطئة — انتظر '+fmtN(r)+' ثانية',1)};tick();LK.timer=setInterval(tick,1000);return}
+ lockDraw('رمز غير صحيح'+(LK.tries%5>=3?' — متبقي '+fmtN(5-LK.tries%5)+' محاولة':''),1);if(navigator.vibrate)try{navigator.vibrate(150)}catch(e){}}
+function unlockOk(){$('#lock').classList.remove('on');LK.buf='';LK.change=false;render();notifyDaily()}
+async function forgotPin(){if(LK.change){LK.change=false;return unlockOk()}
+ if(!await ask('لا يمكن استرجاع الرمز السري لأن بياناتك محفوظة على هذا الجهاز فقط ومحمية به.\nالحل الوحيد هو مسح كل البيانات والبدء من جديد، ثم استرجاع آخر نسخة احتياطية لديك.',{danger:1,ok:'مسح البيانات'}))return;
+ if((await ask('⚠️ سيتم حذف كل العملاء والعقود والمدفوعات نهائياً.\nللتأكيد اكتب كلمة: حذف',{input:'',danger:1,ok:'حذف نهائي'})||'').trim()!=='حذف')return;
+ db=defaults();save();lockShow('setup');toast('تم مسح البيانات — أنشئ رمزاً جديداً')}
+document.addEventListener('keydown',e=>{if(!isLocked()||$('#dlg').classList.contains('open'))return;const k=toEn(e.key);if(/^\d$/.test(k))pinKey(+k);else if(e.key==='Backspace')pinKey('del');else if(e.key==='Enter')pinKey('ok');else return;e.preventDefault()});
 
 /* ============ تشغيل ============ */
 load();applyTheme();render();
-if(db.settings.pin){$('#lock').style.display='flex';setTimeout(()=>$('#pinIn').focus(),300)}
+lockShow(db.settings.pinHash?'unlock':'setup');
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{}).finally(()=>setTimeout(notifyDaily,1200))}else setTimeout(notifyDaily,1200);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){render();notifyDaily()}});
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('visibilitychange',()=>{const S=db.settings;if(document.visibilityState==='hidden'){LK.hiddenAt=Date.now();return}if(S.pinHash&&!isLocked()&&LK.hiddenAt&&Date.now()-LK.hiddenAt>=(+S.autoLock||0)*60000){lockShow('unlock');return}if(!isLocked()){render();notifyDaily()}});
 </script>
 </body>
 </html>
