@@ -1,5 +1,5 @@
-const C='qard-v4';
-const ASSETS=['./','index.html','app.css','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png',
+const C='qard-v5';
+const ASSETS=['./','index.html','app.css','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','drive-backup.gs',
  'vendor/cairo/cairo.css','vendor/cairo/cairo-arabic-400-normal.woff2','vendor/cairo/cairo-arabic-600-normal.woff2','vendor/cairo/cairo-arabic-700-normal.woff2','vendor/cairo/cairo-arabic-900-normal.woff2',
  'vendor/cairo/cairo-latin-400-normal.woff2','vendor/cairo/cairo-latin-600-normal.woff2','vendor/cairo/cairo-latin-700-normal.woff2','vendor/cairo/cairo-latin-900-normal.woff2',
  'vendor/fontawesome/css/all.min.css','vendor/fontawesome/webfonts/fa-solid-900.woff2','vendor/fontawesome/webfonts/fa-regular-400.woff2','vendor/fontawesome/webfonts/fa-brands-400.woff2'];
